@@ -537,7 +537,7 @@
       <h1>HOMEGYM 3-SPLIT</h1>
     </div>
     <div class="header-right">
-      <div class="cycle-pill" id="cycleBadge">CYCLE #1</div>
+      <div class="cycle-pill" id="cycleBadge">CYCLE #2</div>
       <div class="util-group">
         <button class="util-btn" onclick="toggleMicroPlate()" id="microBtn">1.25kg ON</button>
         <button class="util-btn" onclick="promptReset()">초기화</button>
@@ -556,7 +556,7 @@
     </button>
     <button class="seg-btn" data-day="s3" onclick="selectDay('s3')">
       <span class="seg-sub">SESSION 3</span>
-      <span class="seg-main">프레임 · 로우 · 스쿼트</span>
+      <span class="seg-main">프레임 · 로우 · 팔</span>
     </button>
   </nav>
 
@@ -612,24 +612,24 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'homegym_3split_science_v2026_pro_v3';
+    const STORAGE_KEY = 'homegym_3split_science_v2026_pro_v4';
 
     const defaultData = {
-      cycleCount: 1,
+      cycleCount: 2,
       hasMicroPlate: true,
-      currentDay: 's3',
+      currentDay: 's1',
       checkedSets: {},
       progression: {
-        // [Session 1: 상체 Push & 삼두]
-        s1_low_incline_bench: {
-          topW: 77.5, topReps: 8, maxTopReps: 8,
-          backW: 70.0, backReps: 8, maxBackReps: 10,
+        // [Session 1: 상체 Push & 삼두 - 11/21 수행 반영]
+        s1_bench_press: {
+          topW: 90.0, topReps: 6, maxTopReps: 8,
+          backW: 80.0, backReps: 9, maxBackReps: 10,
           stepW: 2.5, type: 'top_backoff'
         },
-        s1_incline_db_press: { weight: 24.0, reps: 10, maxReps: 10, stepW: 2.0, type: 'double' },
-        s1_lateral_raise: { weight: 7.0, reps: 13, maxReps: 15, stepW: 1.0, type: 'double' },
-        s1_lying_tri_ext: { weight: 25.0, reps: 10, maxReps: 12, stepW: 2.5, type: 'double' },
-        s1_cable_pushdown: { weight: 10.0, reps: 13, maxReps: 15, stepW: 2.5, type: 'double' },
+        s1_incline_db_press: { weight: 26.0, reps: 8, maxReps: 10, stepW: 2.0, type: 'double' },
+        s1_lateral_raise_heavy: { weight: 12.0, reps: 9, maxReps: 10, stepW: 2.0, type: 'double' },
+        s1_db_lying_tri_ext: { weight: 8.0, reps: 12, maxReps: 12, stepW: 2.0, type: 'double' },
+        s1_cable_pushdown: { weight: 10.0, reps: 14, maxReps: 15, stepW: 2.5, type: 'double' },
 
         // [Session 2: 상체 Pull · 데드리프트(1RM 175kg 기준) · 인클라인 덤벨 컬]
         s2_deadlift_str: { weight: 140.0, reps: 5, maxReps: 6, stepW: 5.0, type: 'linear_hybrid' },
@@ -638,20 +638,19 @@
         s2_cable_facepull: { weight: 15.0, reps: 17, maxReps: 20, stepW: 2.5, type: 'double' },
         s2_incline_db_curl: { weight: 8.0, reps: 10, maxReps: 12, stepW: 4.0, type: 'double' },
 
-        // [Session 3: 상체 프레임 · 바벨로우 · 스쿼트 · 팔 슈퍼세트]
+        // [Session 3: 상체 프레임 · 바벨로우 · 팔 슈퍼세트 - 11/24 수행 반영 (스쿼트 삭제)]
         s3_ohp: {
-          topW: 47.5, topReps: 7, maxTopReps: 8,
-          backW: 40.0, backReps: 8, maxBackReps: 10,
+          topW: 50.0, topReps: 8, maxTopReps: 8,
+          backW: 40.0, backReps: 9, maxBackReps: 10,
           stepW: 2.5, type: 'top_backoff'
         },
         s3_barbell_row: {
-          topW: 77.5, topReps: 7, maxTopReps: 8,
-          backW: 70.0, backReps: 8, maxBackReps: 10,
+          topW: 80.0, topReps: 8, maxTopReps: 8,
+          backW: 70.0, backReps: 9, maxBackReps: 10,
           stepW: 2.5, type: 'top_backoff'
         },
-        s3_squat_maint: { weight: 95.0, reps: 5, maxReps: 6, stepW: 5.0, type: 'linear_hybrid' },
-        s3_lateral_raise_vol: { weight: 7.0, reps: 15, maxReps: 20, stepW: 1.0, type: 'double' },
-        s3_super_arms: { curlW: 25.0, extW: 16.0, reps: 11, maxReps: 12, stepW: 2.5, type: 'super_arms' }
+        s3_lateral_raise_vol: { weight: 7.0, reps: 16, maxReps: 20, stepW: 1.0, type: 'double' },
+        s3_super_arms: { curlW: 25.0, extW: 20.0, reps: 12, maxReps: 12, stepW: 2.5, type: 'super_arms' }
       }
     };
 
@@ -686,7 +685,6 @@
       document.getElementById('modalOverlay').style.display = 'none';
     }
 
-    // 큰 원판(20, 15, 10) 우선 조합으로 자잘한 원판 교체 최소화
     function calcPlateText(targetW, type) {
       if (type === 'db') return `한손 덤벨 ${targetW}kg`;
       if (type === 'cable') return `케이블 스택 ${targetW}kg`;
@@ -710,7 +708,6 @@
       return `한쪽 원판 · ${str || '세팅 불가'}`;
     }
 
-    // 백오프 무게를 5kg/10kg 단위로 깔끔하게 스냅 (소수점 자투리 원판 제거)
     function calcCleanBackoff(topW) {
       const raw = topW * 0.88;
       return Math.max(20, Math.round(raw / 5) * 5);
@@ -720,28 +717,28 @@
       const p = state.progression;
 
       if (day === 's1') {
-        const bc = p.s1_low_incline_bench;
+        const bc = p.s1_bench_press;
         return {
           accent: '#0a84ff',
           guide: [
-            "원판 단순화: 빈봉(20) → 50kg(15×1) → 60kg(20×1) → Top(20+5+2.5+1.25) → Back(2.5·1.25만 빼고 20+5)",
-            "바벨 로우 인클라인: 벤치 1칸(약 15도) 세팅. 최하단 쇄골 아래 1초 정지로 반동 완전 제거",
-            "라트익 전완 보호: 썸리스 그립 + 손목 중립 고정으로 25kg × 10회 × 3세트 통증 없이 완수",
-            "RIR 원칙: 다관절은 RIR 1~2 엄수, 고립 세트 마지막에서만 한계 도달 허용"
+            "원판 단순화: 빈봉(20) → 60kg(20×1) → 80kg(20+10) → Top 90kg(20+15) → Back 80kg(20+10)",
+            "사레레 중량 이원화: 오늘(Session 1)은 12kg 고중량(네거티브 2초 통제), Session 3는 7kg 고반복 볼륨",
+            "덤벨 라잉 트라이셉스 익스텐션: EZ바 대신 덤벨 뉴트럴 그립으로 손목·전완 부담 제거 및 기상 편의성 확보",
+            "RIR 원칙: 벤치 90kg는 절대 실패 지점(RIR 0) 금지, RIR 1~2 엄수"
           ],
           exercises: [
             {
-              id: 's1_low_incline_bench',
-              name: '1. 바벨 로우 인클라인 벤치프레스 (1칸/15도)',
+              id: 's1_bench_press',
+              name: '1. 바벨 벤치프레스 (플랫 / 로우 인클라인)',
               target: `Top ${bc.topW}kg × ${bc.topReps}회 + Back ${bc.backW}kg × ${bc.backReps}회 2세트`,
               plate: `Top: ${calcPlateText(bc.topW, 'barbell')}  |  Back: ${calcPlateText(bc.backW, 'barbell')}`,
-              note: '웜업은 20kg → 50kg(15kg) → 60kg(20kg) 큰 원판으로만 진행. Top 후 끝의 작은 원판만 빼면 Back 완료.',
+              note: '최하단 1초 정지 후 폭발적 프레스. 20kg·15kg·10kg 큰 원판만으로 웜업부터 백오프까지 교체 최소화.',
               rest: 150,
               type: 'top_backoff',
               sets: [
                 { label: '웜업 20kg×10', rest: 60, style: '' },
-                { label: '웜업 50kg×5', rest: 75, style: '' },
-                { label: '웜업 60kg×3', rest: 90, style: '' },
+                { label: '웜업 60kg×5', rest: 75, style: '' },
+                { label: '웜업 80kg×2', rest: 90, style: '' },
                 { label: `Top ${bc.topW}kg×${bc.topReps}`, rest: 150, style: 'is-top' },
                 { label: `Back 1 (${bc.backW}kg×${bc.backReps})`, rest: 120, style: 'is-back' },
                 { label: `Back 2 (${bc.backW}kg×${bc.backReps})`, rest: 120, style: 'is-back' }
@@ -752,7 +749,7 @@
               name: '2. 인클라인 덤벨 프레스 (2~3칸/30~45도)',
               target: `덤벨 각 ${p.s1_incline_db_press.weight}kg × ${p.s1_incline_db_press.reps}회 × 3세트`,
               plate: calcPlateText(p.s1_incline_db_press.weight, 'db'),
-              note: '쇄골지(윗가슴) 신장 집중. 팔꿈치를 과도하게 벌리지 않고 가슴 안쪽으로 밀어올림 (RIR 1~2).',
+              note: '24kg 10회 달성으로 26kg 상향! 쇄골지 상부 흉근 신장 집중, RIR 1~2 유지.',
               rest: 90,
               type: 'standard',
               sets: [
@@ -762,31 +759,31 @@
               ]
             },
             {
-              id: 's1_lateral_raise',
-              name: '3. 사이드 레터럴 레이즈 (+ 리어델트 슈퍼 가능)',
-              target: `덤벨 각 ${p.s1_lateral_raise.weight}kg × ${p.s1_lateral_raise.reps}회 × 3세트`,
-              plate: calcPlateText(p.s1_lateral_raise.weight, 'db'),
-              note: '승모근 개입 배제, 견갑골 면(30도 앞) 거상. 리어델트 플라이와 묶어서 슈퍼세트 진행 가능.',
+              id: 's1_lateral_raise_heavy',
+              name: '3. 사이드 레터럴 레이즈 + 리어델트 플라이',
+              target: `덤벨 각 ${p.s1_lateral_raise_heavy.weight}kg × ${p.s1_lateral_raise_heavy.reps}회 × 3세트`,
+              plate: calcPlateText(p.s1_lateral_raise_heavy.weight, 'db'),
+              note: '중량 세션: 팔꿈치 15도 굽히고 네거티브 2초 통제. 리어델트 플라이 슈퍼세트 병행.',
               rest: 75,
               type: 'standard',
               sets: [
-                { label: `1세트 (${p.s1_lateral_raise.reps}회)`, rest: 75, style: '' },
-                { label: `2세트 (${p.s1_lateral_raise.reps}회)`, rest: 75, style: '' },
-                { label: `3세트 (${p.s1_lateral_raise.reps}회)`, rest: 75, style: '' }
+                { label: `1세트 (${p.s1_lateral_raise_heavy.reps}회)`, rest: 75, style: '' },
+                { label: `2세트 (${p.s1_lateral_raise_heavy.reps}회)`, rest: 75, style: '' },
+                { label: `3세트 (${p.s1_lateral_raise_heavy.reps}회)`, rest: 75, style: '' }
               ]
             },
             {
-              id: 's1_lying_tri_ext',
-              name: '4. 라잉 트라이셉스 익스텐션 (EZ바/삼두 장두)',
-              target: `${p.s1_lying_tri_ext.weight}kg × ${p.s1_lying_tri_ext.reps}회 × 3세트`,
-              plate: calcPlateText(p.s1_lying_tri_ext.weight, 'barbell'),
-              note: '전완 보호: 썸리스 그립으로 손바닥 아랫부분에 바를 얹고 손목 중립 유지. 통증 시 케이블 오버헤드 대체.',
+              id: 's1_db_lying_tri_ext',
+              name: '4. 라잉 트라이셉스 익스텐션 (덤벨 / 뉴트럴 그립)',
+              target: `덤벨 각 ${p.s1_db_lying_tri_ext.weight}kg × ${p.s1_db_lying_tri_ext.reps}회 × 3세트`,
+              plate: calcPlateText(p.s1_db_lying_tri_ext.weight, 'db'),
+              note: '손바닥이 마주 보게 쥐어 전완·손목 보호. 최하단 귀 옆 1초 정지 (여유 시 각 9~10kg 도전 가능).',
               rest: 75,
               type: 'standard',
               sets: [
-                { label: `1세트 (${p.s1_lying_tri_ext.reps}회)`, rest: 75, style: '' },
-                { label: `2세트 (${p.s1_lying_tri_ext.reps}회)`, rest: 75, style: '' },
-                { label: `3세트 (${p.s1_lying_tri_ext.reps}회)`, rest: 75, style: '' }
+                { label: `1세트 (${p.s1_db_lying_tri_ext.reps}회)`, rest: 75, style: '' },
+                { label: `2세트 (${p.s1_db_lying_tri_ext.reps}회)`, rest: 75, style: '' },
+                { label: `3세트 (${p.s1_db_lying_tri_ext.reps}회)`, rest: 75, style: '' }
               ]
             },
             {
@@ -794,7 +791,7 @@
               name: '5. 케이블 로프 푸쉬다운 (외측두 락아웃)',
               target: `${p.s1_cable_pushdown.weight}kg × ${p.s1_cable_pushdown.reps}회 × 3세트`,
               plate: calcPlateText(p.s1_cable_pushdown.weight, 'cable'),
-              note: '라트익 직후 피로를 감안해 10kg 세팅. 하단에서 로프 벌리며 3세트 정자세 완수 집중.',
+              note: '하단에서 로프를 바깥으로 벌리며 외측두 완전 락아웃 (마지막 세트만 RIR 0 허용).',
               rest: 60,
               type: 'standard',
               sets: [
@@ -895,14 +892,13 @@
       if (day === 's3') {
         const oh = p.s3_ohp;
         const br = p.s3_barbell_row;
-        const sq = p.s3_squat_maint;
         const sa = p.s3_super_arms;
         return {
           accent: '#bf5af2',
           guide: [
-            "원판 단순화: OHP 백오프 40kg(10kg×1), 바벨로우 백오프 70kg(20+5), 스쿼트 웜업 60(20×1)→80(20+10)",
-            "분리 배치 효과: 데드리프트와 다른 날에 바벨로우를 배치하여 요추 피로 없이 고중량 수행",
-            "스쿼트 유지 볼륨: 95kg 2세트로 대퇴사두와 신경계 자극만 깔끔하게 챙기고 다음 날 당직 휴식",
+            "스쿼트 영구 제외: 바벨로우 이후 요추 보호 및 상체 프레임·팔 볼륨 극대화 (60분 완결)",
+            "원판 단순화: OHP Top 50kg(15×1) → Back 40kg(10×1), 바벨로우 Top 80kg(20+10) → Back 70kg(20+5)",
+            "사레레 볼륨 세션: Session 1(12kg)과 달리 7kg 저중량·고반복으로 대사적 스트레스 집중",
             "팔 슈퍼세트: 바벨 컬 직후 쉬지 않고 오버헤드 익스텐션 연결 후 90초 휴식"
           ],
           exercises: [
@@ -911,12 +907,12 @@
               name: '1. 오버헤드 프레스 (OHP / 수직 프레스)',
               target: `Top ${oh.topW}kg × ${oh.topReps}회 + Back ${oh.backW}kg × ${oh.backReps}회 2세트`,
               plate: `Top: ${calcPlateText(oh.topW, 'barbell')}  |  Back: ${calcPlateText(oh.backW, 'barbell')}`,
-              note: 'Top 후 자잘한 원판만 빼면 10kg 1장(40kg) 백오프 완성. 둔근·복근 락아웃, RIR 1~2 엄수.',
+              note: '15kg 원판 1장(50kg)에서 10kg 원판 1장(40kg)으로 원판 1번만 교체. 둔근·복근 락아웃, RIR 1~2.',
               rest: 150,
               type: 'top_backoff',
               sets: [
                 { label: '웜업 20kg×8', rest: 60, style: '' },
-                { label: '웜업 30kg×5', rest: 75, style: '' },
+                { label: '웜업 40kg×4', rest: 75, style: '' },
                 { label: `Top ${oh.topW}kg×${oh.topReps}`, rest: 150, style: 'is-top' },
                 { label: `Back 1 (${oh.backW}kg×${oh.backReps})`, rest: 120, style: 'is-back' },
                 { label: `Back 2 (${oh.backW}kg×${oh.backReps})`, rest: 120, style: 'is-back' }
@@ -927,7 +923,7 @@
               name: '2. 바벨 로우 (상체 45도 등 두께 메인)',
               target: `Top ${br.topW}kg × ${br.topReps}회 + Back ${br.backW}kg × ${br.backReps}회 2세트`,
               plate: `Top: ${calcPlateText(br.topW, 'barbell')}  |  Back: ${calcPlateText(br.backW, 'barbell')}`,
-              note: '웜업은 60kg(20kg×1) 1세트로 간소화. Top 후 작은 원판만 제거하면 70kg 백오프 세팅 완료.',
+              note: '10mm 벨트 + 스트랩 착용. 상체 45~50도 유지로 요추 부담 최소화, 최하단 1초 정지 후 당기기.',
               rest: 120,
               type: 'top_backoff',
               sets: [
@@ -938,26 +934,11 @@
               ]
             },
             {
-              id: 's3_squat_maint',
-              name: '3. 바벨 백스쿼트 (3대 스트렝스 유지 컴팩트)',
-              target: `${sq.weight}kg × ${sq.reps}회 × 2세트 (Full ROM)`,
-              plate: calcPlateText(sq.weight, 'barbell'),
-              note: '60kg(20×1) → 80kg(20+10) → 본세트 95kg 순으로 큰 원판 위주 세팅. 10mm 벨트 착용.',
-              rest: 150,
-              type: 'standard',
-              sets: [
-                { label: '웜업 60kg×5', rest: 75, style: '' },
-                { label: '웜업 80kg×3', rest: 90, style: '' },
-                { label: `1세트 (${sq.weight}kg×${sq.reps})`, rest: 150, style: 'is-top' },
-                { label: `2세트 (${sq.weight}kg×${sq.reps})`, rest: 150, style: 'is-top' }
-              ]
-            },
-            {
               id: 's3_lateral_raise_vol',
-              name: '4. 사이드 레터럴 레이즈 (측면 삼각근 볼륨)',
+              name: '3. 사이드 레터럴 레이즈 + 리어델트 플라이 (볼륨)',
               target: `덤벨 각 ${p.s3_lateral_raise_vol.weight}kg × ${p.s3_lateral_raise_vol.reps}회 × 3세트`,
               plate: calcPlateText(p.s3_lateral_raise_vol.weight, 'db'),
-              note: '승모근 개입 막고 최하단 정지 후 반동 없이 15회 완수.',
+              note: '고반복 세션: 승모근 개입 막고 최하단 정지 후 반동 없이 16회 완수.',
               rest: 60,
               type: 'standard',
               sets: [
@@ -968,9 +949,9 @@
             },
             {
               id: 's3_super_arms',
-              name: '5. [슈퍼세트] 바벨 컬 + 오버헤드 익스텐션',
-              target: `바벨 컬 ${sa.curlW}kg × ${sa.reps}회 + 익스텐션 ${sa.extW}kg × 12회 (3세트)`,
-              plate: `바벨 컬: ${calcPlateText(sa.curlW, 'barbell')}  |  익스텐션: 덤벨 ${sa.extW}kg`,
+              name: '4. [슈퍼세트] 바벨 컬 + 오버헤드 익스텐션',
+              target: `바벨 컬 ${sa.curlW}kg × ${sa.reps}회 + 익스텐션 ${sa.extW}kg × 13회 (3세트)`,
+              plate: `바벨 컬: ${calcPlateText(sa.curlW, 'barbell')}  |  익스텐션: ${sa.extW}kg`,
               note: '이두 컬 끝나자마자 쉬지 않고 즉시 삼두 익스텐션 진행! 1세트 종료 후 90초 휴식.',
               rest: 90,
               type: 'standard',
@@ -1174,7 +1155,7 @@
           } else {
             item.reps = item.maxReps - 2;
             item.curlW = parseFloat((item.curlW + stepUpper).toFixed(1));
-            item.extW = parseFloat((item.extW + 1.0).toFixed(1));
+            item.extW = parseFloat((item.extW + 2.5).toFixed(1));
             logs.push(`• ${ex.name}: 상한 달성! 바벨컬 ${item.curlW}kg / 익스텐션 ${item.extW}kg`);
           }
         } else if (item.type === 'double') {
@@ -1297,12 +1278,12 @@
 
     function updateTimerDisplay() {
       const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
-      const s = String(remainingSec % 60).padStart(2, '0');
+      const s = String(remainingSec % 60)).padStart(2, '0');
       document.getElementById('timerDisplay').textContent = `${m}:${s}`;
     }
 
     function promptReset() {
-      showModal("데이터 초기화", "모든 증량 기록을 초기 베이스라인으로 리셋하시겠습니까?", () => {
+      showModal("데이터 초기화", "모든 증량 기록을 Cycle #2 초기 베이스라인으로 리셋하시겠습니까?", () => {
         localStorage.removeItem(STORAGE_KEY);
         state = JSON.parse(JSON.stringify(defaultData));
         stopTimer();

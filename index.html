@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Split Hypertrophy & Strength Tracker (Cycle #4)</title>
+  <title>3-Split Hypertrophy & Strength Tracker (Cycle #4 - Cut)</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -19,10 +19,10 @@
       --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 680px; margin: 0 auto; padding-bottom: 90px; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 680px; margin: 0 auto; padding-bottom: 96px; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
-    .badge { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
 
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 10px 6px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s; }
@@ -59,13 +59,17 @@
     .chk { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: transparent; }
     .set-item.done .chk { background: var(--accent); border-color: var(--accent); color: #06281e; }
     .set-name { font-size: 0.86rem; font-weight: 600; }
-    .set-tag { font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .set-tag { font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; background: rgba(148, 163, 184, 0.15); color: var(--muted); white-space: nowrap; }
     .set-tag.top { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
     .set-tag.back { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .set-tag.rest { background: rgba(16, 185, 129, 0.15); color: #34d399; }
 
-    .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #14171f; border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; max-width: 680px; margin: 0 auto; z-index: 50; }
+    .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #14171f; border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 680px; margin: 0 auto; z-index: 50; }
+    .timer-info { min-width: 0; }
+    .timer-label { font-size: 0.7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
     .timer-display { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #60a5fa; }
-    .timer-btns { display: flex; gap: 6px; }
+    .timer-display.done { color: var(--accent); }
+    .timer-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .t-btn { background: var(--card-sub); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .t-btn.active { background: var(--primary); border-color: var(--primary); }
 
@@ -80,7 +84,7 @@
 
 <header>
   <h1>3-Split 근비대·스트렝스 트래커</h1>
-  <span class="badge" id="cycleBadge">Cycle #4</span>
+  <span class="badge" id="cycleBadge">Cycle #4 · 감량</span>
 </header>
 
 <div class="tabs">
@@ -93,7 +97,7 @@
   <div class="toolbar-left">
     <span>1.25kg 원판: <strong>보유</strong></span>
     <span>|</span>
-    <span>덤벨: <strong>4kg 단위</strong></span>
+    <span>모드: <strong>강도 유지·볼륨 축소</strong></span>
   </div>
   <div class="toolbar-right">
     <button class="btn-sm" id="nextCycleBtn">다음 사이클 (+증량)</button>
@@ -113,8 +117,8 @@
 <div id="workoutContainer"></div>
 
 <div class="timer-bar">
-  <div>
-    <div style="font-size:0.7rem; color:var(--muted);">휴식 타이머 (Full ROM · 하단 1초 정지 · RIR 1~2)</div>
+  <div class="timer-info">
+    <div class="timer-label" id="timerLabel">휴식 타이머 (세트 체크 시 자동 시작)</div>
     <div class="timer-display" id="timerDisplay">01:30</div>
   </div>
   <div class="timer-btns">
@@ -137,138 +141,170 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "hypertrophy_tracker_cycle4_v1";
+  const STORAGE_KEY = "hypertrophy_tracker_cycle4_cut_v1";
+
+  const REST_BY_ID = {
+    s1_bench: 150,
+    s1_inc_db: 120,
+    s1_lat_rear: 60,
+    s1_lying_ext: 90,
+    s1_pushdown: 60,
+    s2_dead: 180,
+    s2_pullup: 120,
+    s2_onearm_row: 90,
+    s2_facepull: 60,
+    s2_incline_curl: 60,
+    s3_ohp: 150,
+    s3_bb_row: 150,
+    s3_lat_vol: 60,
+    s3_arm_ss: 90,
+    s3_ab_slide: 60
+  };
+  const WARMUP_REST_SEC = 60;
 
   const DEFAULT_DATA = {
     cycle: 4,
     currentSession: 0,
     sessions: [
       {
-        title: "Session 1: Push · 삼두",
-        short: "Push · 삼두",
+        title: "Session 1: Push · 삼두 (감량 볼륨)",
+        short: "Push · 삼두 (감량)",
         exercises: [
           {
             id: "s1_bench",
             name: "1. 바벨 벤치프레스 (플랫 / 로우 인클라인)",
             type: "topback",
             topW: 100, topR: 5, stepW: 2.5,
-            backW: 80, backR: 10, backSets: 2,
-            cue: "웜업: 20kg×10 → 60kg×5 → 80kg×2 → 90kg×1 | 최하단 1초 정지, RIR 1~2 준수",
+            backW: 80, backR: 10, backSets: 1,
+            restSec: 150,
+            cue: "감량 방어: Top 중량 유지 + Back 1세트 축소 | 최하단 1초 정지, RIR 1~2 준수",
             warmups: ["웜업 20kg×10", "웜업 60kg×5", "웜업 80kg×2", "웜업 90kg×1"],
-            checks: [false, false, false, false, false, false, false]
+            checks: [false, false, false, false, false, false]
           },
           {
             id: "s1_inc_db",
             name: "2. 인클라인 덤벨 프레스 (2~3칸 / 30~45도)",
             type: "straight",
-            w: 28, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
-            cue: "4kg 단위 덤벨 기준: 28kg × 12~14회 달성 시 32kg 상향 | 하단 1초 정지, RIR 1~2",
-            checks: [false, false, false]
+            w: 28, r: 10, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
+            restSec: 120,
+            cue: "감량 방어: 중량 유지·2세트 수행 | 하단 1초 정지, RIR 1~2",
+            checks: [false, false]
           },
           {
             id: "s1_lat_rear",
             name: "3. 사이드 레터럴 레이즈 + 리어델트 플라이",
             type: "straight",
-            w: 12, r: 11, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
-            cue: "외회전(엄지 위) 그립, 12kg × 15회 도달 시 16kg 상향 | 네거티브 3초 통제",
-            checks: [false, false, false]
+            w: 12, r: 11, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
+            restSec: 60,
+            cue: "외회전(엄지 위) 그립, 중량 유지·2세트 | 네거티브 3초 통제",
+            checks: [false, false]
           },
           {
             id: "s1_lying_ext",
             name: "4. 라잉 트라이셉스 익스텐션 (덤벨 / 뉴트럴 그립)",
             type: "straight",
-            w: 12, r: 13, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
-            cue: "삼두 장두 신장 구간 1초 정지 | 12kg × 15회 달성 시 16kg 상향",
-            checks: [false, false, false]
+            w: 12, r: 13, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
+            restSec: 90,
+            cue: "삼두 장두 신장 구간 1초 정지 | 감량기 2세트 유지",
+            checks: [false, false]
           },
           {
             id: "s1_pushdown",
             name: "5. 케이블 로프 푸쉬다운 (외측두 락아웃)",
             type: "straight",
-            w: 15, r: 13, sets: 3, stepW: 2.5, unit: "",
-            cue: "팔꿈치 고정, 최하단 외측두 완전 수축 | 전 세트 15회 달성 시 17.5~20kg 상향",
-            checks: [false, false, false]
+            w: 15, r: 13, sets: 2, stepW: 2.5, unit: "",
+            restSec: 60,
+            cue: "팔꿈치 고정, 최하단 외측두 완전 수축 | 감량기 2세트 유지",
+            checks: [false, false]
           }
         ]
       },
       {
-        title: "Session 2: Pull · 데드 · 이두",
-        short: "Pull · 데드 · 이두",
+        title: "Session 2: Pull · 데드 · 이두 (감량 볼륨)",
+        short: "Pull · 데드 · 이두 (감량)",
         exercises: [
           {
             id: "s2_dead",
             name: "1. 컨벤셔널 / 루마니안 데드리프트 (메인)",
             type: "straight",
-            w: 145, r: 5, sets: 2, stepW: 5.0, unit: "",
-            cue: "웜업: 60kg×5 → 100kg×3 → 130kg×1 | 145kg × 6회×2세트 달성 시 150kg 상향 (RIR 1~2)",
+            w: 145, r: 5, sets: 1, stepW: 5.0, unit: "",
+            restSec: 180,
+            cue: "감량 방어: 웜업 60→100→130kg 후 본세트 145kg×5 1세트만 집중 수행 (RIR 1~2)",
             warmups: ["웜업 60kg×5", "웜업 100kg×3", "웜업 130kg×1"],
-            checks: [false, false, false, false, false]
+            checks: [false, false, false, false]
           },
           {
             id: "s2_pullup",
             name: "2. 체중 풀업 (맨몸 우선 + 잔여 밴드 보조)",
             type: "bodyweight",
-            r: 10, sets: 3,
-            cue: "총 10회×3세트 동결 | 1세트 맨몸 정자세(데드행→쇄골 터치) 최대 수행 후 잔여 밴드 보조",
-            checks: [false, false, false]
+            r: 10, sets: 2,
+            restSec: 120,
+            cue: "총 10회×2세트 (감량 방어) | 1세트 맨몸 정자세 최대 수행 후 잔여 밴드 보조",
+            checks: [false, false]
           },
           {
             id: "s2_onearm_row",
             name: "3. 원암 덤벨 로우 (요추 부담 배제)",
             type: "straight",
             w: 32, r: 11, sets: 2, stepW: 4.0, unit: "덤벨 ",
-            cue: "최하단 광배 신장 1초 정지, 상체 반동 배제 | 32kg × 12~15회 달성 시 36kg(또는 케이블 로우)",
+            restSec: 90,
+            cue: "최하단 광배 신장 1초 정지, 상체 반동 배제 | 2세트 유지",
             checks: [false, false]
           },
           {
             id: "s2_facepull",
             name: "4. 케이블 페이스풀 (후면 삼각근 & 외회전)",
             type: "straight",
-            w: 15, r: 19, sets: 3, stepW: 2.5, unit: "",
-            cue: "손등이 뒤를 향하도록 외회전 당김 | 20회 달성 시 17.5kg 상향",
-            checks: [false, false, false]
+            w: 15, r: 19, sets: 2, stepW: 2.5, unit: "",
+            restSec: 60,
+            cue: "손등이 뒤를 향하도록 외회전 당김 | 감량기 2세트 유지",
+            checks: [false, false]
           },
           {
             id: "s2_incline_curl",
             name: "5. 인클라인 덤벨 컬 (60도 / 이두 장두 신장)",
             type: "straight",
-            w: 8, r: 12, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
-            cue: "최하단 팔꿈치 완전 신장 1초 정지 | 4kg 점프 대비 8kg × 14~15회 달성 후 12kg 전환",
-            checks: [false, false, false]
+            w: 8, r: 12, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
+            restSec: 60,
+            cue: "최하단 팔꿈치 완전 신장 1초 정지 | 감량기 2세트 유지",
+            checks: [false, false]
           }
         ]
       },
       {
-        title: "Session 3: 프레임 · 로우 · 팔 · 코어",
-        short: "프레임 · 로우 · 팔 · 코어",
+        title: "Session 3: 프레임 · 로우 · 팔 · 코어 (감량 볼륨)",
+        short: "프레임 · 로우 · 팔 · 코어 (감량)",
         exercises: [
           {
             id: "s3_ohp",
             name: "1. 오버헤드 프레스 (OHP / 수직 프레스)",
             type: "topback",
             topW: 55, topR: 5, stepW: 2.5,
-            backW: 47.5, backR: 8, backSets: 2,
-            cue: "웜업: 20kg×8 → 40kg×4 → 47.5kg×1 | 쇄골 상단 1초 정지, 복압·둔근 고정 (RIR 1~2)",
+            backW: 47.5, backR: 8, backSets: 1,
+            restSec: 150,
+            cue: "감량 방어: Top 중량 유지 + Back 1세트 축소 | 쇄골 상단 1초 정지 (RIR 1~2)",
             warmups: ["웜업 20kg×8", "웜업 40kg×4", "웜업 47.5kg×1"],
-            checks: [false, false, false, false, false, false]
+            checks: [false, false, false, false, false]
           },
           {
             id: "s3_bb_row",
             name: "2. 바벨 로우 (상체 45도 등 두께 메인)",
             type: "topback",
             topW: 85, topR: 5, stepW: 2.5,
-            backW: 75, backR: 10, backSets: 2,
-            cue: "웜업: 60kg×5 → 75kg×1 | 상체 각도 고정, 최하단 광배 신장 1초 정지 (치팅 금지, RIR 1~2)",
+            backW: 75, backR: 10, backSets: 1,
+            restSec: 150,
+            cue: "감량 방어: Top 중량 유지 + Back 1세트 축소 | 치팅 금지, RIR 1~2",
             warmups: ["웜업 60kg×5", "웜업 75kg×1"],
-            checks: [false, false, false, false, false]
+            checks: [false, false, false, false]
           },
           {
             id: "s3_lat_vol",
             name: "3. 사이드 레터럴 레이즈 + 리어델트 플라이 (볼륨)",
             type: "straight",
-            w: 7, r: 18, sets: 3, stepW: 1.0, unit: "덤벨 각 ",
-            cue: "승모근 개입 배제, 네거티브 2~3초 통제 | 20회 달성 시 8kg 상향",
-            checks: [false, false, false]
+            w: 7, r: 18, sets: 2, stepW: 1.0, unit: "덤벨 각 ",
+            restSec: 60,
+            cue: "승모근 개입 배제, 네거티브 2~3초 통제 | 감량기 2세트 유지",
+            checks: [false, false]
           },
           {
             id: "s3_arm_ss",
@@ -276,22 +312,36 @@
             type: "superset",
             w1: 30, r1: 8, step1: 2.5,
             w2: 24, r2: 14, step2: 4.0,
-            sets: 3,
-            cue: "바벨 컬 30kg×8회 직후 오버헤드 익스텐션 24kg×14회 (세트 후 90초 휴식, 하단 1초 정지)",
-            checks: [false, false, false]
+            sets: 2,
+            restSec: 90,
+            cue: "바벨 컬 30kg×8회 직후 오버헤드 익스텐션 24kg×14회 | 감량기 2세트 유지",
+            checks: [false, false]
           },
           {
             id: "s3_ab_slide",
             name: "5. AB 슬라이드 (니링 / 코어 & 복직근 신장)",
             type: "bodyweight",
-            r: 12, sets: 3,
-            cue: "골반 후방 경사(배꼽 당김) 고정, 허리 꺾임 직전 최하단 1초 정지 후 복근으로 복귀 (휴식 60초)",
-            checks: [false, false, false]
+            r: 12, sets: 2,
+            restSec: 60,
+            cue: "골반 후방 경사 고정, 최하단 1초 정지 후 복근으로 복귀 | 감량기 2세트 유지",
+            checks: [false, false]
           }
         ]
       }
     ]
   };
+
+  function getRestSec(ex) {
+    return ex.restSec || REST_BY_ID[ex.id] || 90;
+  }
+
+  function formatRestLabel(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    if (m === 0) return `${s}초`;
+    if (s === 0) return `${m}분`;
+    return `${m}분 ${s}초`;
+  }
 
   let state = loadState();
 
@@ -308,7 +358,7 @@
   }
 
   function render() {
-    document.getElementById("cycleBadge").textContent = `Cycle #${state.cycle}`;
+    document.getElementById("cycleBadge").textContent = `Cycle #${state.cycle} · 감량`;
     document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
       btn.classList.toggle("active", idx === state.currentSession);
     });
@@ -321,7 +371,7 @@
     const container = document.getElementById("workoutContainer");
     container.innerHTML = "";
 
-    session.exercises.forEach((ex, exIdx) => {
+    session.exercises.forEach((ex) => {
       totalChecks += ex.checks.length;
       doneChecks += ex.checks.filter(Boolean).length;
 
@@ -420,6 +470,7 @@
           </div>`;
       }
 
+      const restSec = getRestSec(ex);
       const setItems = buildSetLabels(ex);
       const setsHtml = setItems.map((s, sIdx) => {
         const isDone = ex.checks[sIdx];
@@ -439,7 +490,10 @@
             <div class="ex-title">${ex.name}</div>
             <div class="ex-meta">${metaText}</div>
           </div>
-          <span class="set-tag">${ex.checks.filter(Boolean).length}/${ex.checks.length}</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <span class="set-tag rest">휴식 ${formatRestLabel(restSec)}</span>
+            <span class="set-tag">${ex.checks.filter(Boolean).length}/${ex.checks.length}</span>
+          </div>
         </div>
         <div class="ex-cue">${ex.cue}</div>
         ${controlsHtml}
@@ -496,9 +550,20 @@
     const session = state.sessions[state.currentSession];
     const ex = session.exercises.find(e => e.id === exId);
     if (!ex) return;
-    ex.checks[sIdx] = !ex.checks[sIdx];
+    const nextDone = !ex.checks[sIdx];
+    ex.checks[sIdx] = nextDone;
     saveState();
     render();
+
+    if (nextDone) {
+      const isWarmup = ex.warmups && sIdx < ex.warmups.length;
+      const restSec = isWarmup ? WARMUP_REST_SEC : getRestSec(ex);
+      const shortName = ex.name.replace(/^\d+\.\s*/, "").split("(")[0].trim();
+      const label = isWarmup
+        ? `${shortName} 웜업 휴식 (${formatRestLabel(restSec)})`
+        : `${shortName} 휴식 (${formatRestLabel(restSec)})`;
+      startRestTimer(restSec, label);
+    }
   };
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -533,7 +598,7 @@
     const dateStr = `${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
 
     let total = 0, done = 0;
-    const lines = [`[${dateStr} - ${session.short} 수행 기록]`, `사이클: #${state.cycle} | 1.25kg 원판: 보유 | 덤벨: 4kg 단위`, ""];
+    const lines = [`[${dateStr} - ${session.short} 수행 기록]`, `사이클: #${state.cycle} (감량기 볼륨 축소) | 1.25kg 원판: 보유 | 덤벨: 4kg 단위`, ""];
 
     session.exercises.forEach(ex => {
       const exDone = ex.checks.filter(Boolean).length;
@@ -557,7 +622,7 @@
 
     const pct = total ? Math.round((done / total) * 100) : 0;
     lines.push(`총 진행도: ${done}/${total} 세트 (${pct}%)`);
-    lines.push(`특이사항: Full ROM, 최하단 1초 정지 및 RIR 1~2 준수`);
+    lines.push(`특이사항: 감량기 강도 유지·볼륨 축소 모드, Full ROM 및 RIR 1~2 준수`);
 
     document.getElementById("exportText").value = lines.join("\n");
     document.getElementById("exportModal").style.display = "flex";
@@ -575,7 +640,6 @@
     setTimeout(() => { document.getElementById("copyTextBtn").textContent = "클립보드 복사"; }, 1500);
   });
 
-  // 휴식 타이머
   let timerSec = 90;
   let timerId = null;
 
@@ -585,13 +649,60 @@
     document.getElementById("timerDisplay").textContent = `${m}:${s}`;
   }
 
+  function playDoneAlert() {
+    if (navigator.vibrate) {
+      navigator.vibrate([200, 100, 200]);
+    }
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => {
+        osc.stop();
+        ctx.close();
+      }, 220);
+    } catch (e) {}
+  }
+
+  function startRestTimer(seconds, labelText) {
+    clearInterval(timerId);
+    timerId = null;
+    timerSec = seconds;
+
+    const displayEl = document.getElementById("timerDisplay");
+    const labelEl = document.getElementById("timerLabel");
+    const toggleBtn = document.getElementById("timerToggle");
+
+    displayEl.classList.remove("done");
+    if (labelText) labelEl.textContent = labelText;
+    updateTimerDisplay();
+    toggleBtn.textContent = "일시정지";
+
+    timerId = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerId);
+        timerId = null;
+        displayEl.classList.add("done");
+        labelEl.textContent = "휴식 완료! 다음 세트 시작";
+        toggleBtn.textContent = "완료!";
+        playDoneAlert();
+      }
+    }, 1000);
+  }
+
   document.querySelectorAll(".t-btn[data-sec]").forEach(btn => {
     btn.addEventListener("click", () => {
-      clearInterval(timerId);
-      timerId = null;
-      document.getElementById("timerToggle").textContent = "시작";
-      timerSec = Number(btn.dataset.sec);
-      updateTimerDisplay();
+      const sec = Number(btn.dataset.sec);
+      startRestTimer(sec, `수동 휴식 타이머 (${formatRestLabel(sec)})`);
     });
   });
 
@@ -601,18 +712,8 @@
       clearInterval(timerId);
       timerId = null;
       toggleBtn.textContent = "시작";
-    } else {
-      toggleBtn.textContent = "일시정지";
-      timerId = setInterval(() => {
-        if (timerSec > 0) {
-          timerSec--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(timerId);
-          timerId = null;
-          toggleBtn.textContent = "완료!";
-        }
-      }, 1000);
+    } else if (timerSec > 0) {
+      startRestTimer(timerSec);
     }
   });
 

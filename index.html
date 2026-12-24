@@ -145,7 +145,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "hypertrophy_tracker_shift_4split_v2";
+    const STORAGE_KEY = "hypertrophy_tracker_shift_4split_v3";
   const WARMUP_REST_SEC = 60;
 
   const DEFAULT_DATA = {
@@ -160,29 +160,29 @@
             id: "u1_bench",
             name: "1. 바벨 벤치프레스",
             type: "topback",
-            topW: 95, topR: 5, stepW: 2.5,
-            backW: 77.5, backR: 10, backSets: 2,
+            topW: 85, topR: 5, stepW: 2.5,
+            backW: 70, backR: 10, backSets: 2,
             restSec: 180,
-            cue: "기존 100kg×5 기준 복귀 감량 | 백오프 2세트 확대, 최하단 1초 정지 (RIR 2~3)",
-            warmups: ["웜업 20kg×10", "웜업 60kg×5", "웜업 80kg×2"],
+            cue: "최하단 1초 정지 감량 세팅 | 백오프 2세트, RIR 2~3",
+            warmups: ["웜업 20kg×10", "웜업 50kg×5", "웜업 70kg×2"],
             checks: [false, false, false, false, false, false]
           },
           {
             id: "u1_bb_row",
             name: "2. 바벨 벤트오버 로우",
             type: "topback",
-            topW: 80, topR: 6, stepW: 2.5,
-            backW: 70, backR: 10, backSets: 1,
+            topW: 72.5, topR: 6, stepW: 2.5,
+            backW: 62.5, backR: 10, backSets: 1,
             restSec: 150,
-            cue: "기존 85kg×5 기준 복귀 세팅 | 반동 배제, 견갑 완전 수축",
-            warmups: ["웜업 60kg×5", "웜업 70kg×2"],
+            cue: "최하단 광배 신전 1초 정지 | 반동 배제, 견갑 완전 수축",
+            warmups: ["웜업 50kg×5", "웜업 62.5kg×2"],
             checks: [false, false, false, false]
           },
           {
             id: "u1_inc_db",
             name: "3. 인클라인 덤벨 프레스",
             type: "straight",
-            w: 28, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 24, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 120,
             cue: "하단 1초 정지 | 4kg 단위: 전 세트 12회 깔끔하면 +4kg 후 8회부터",
             checks: [false, false, false]
@@ -191,7 +191,7 @@
             id: "u1_onearm_row",
             name: "4. 원암 덤벨 로우",
             type: "straight",
-            w: 32, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 ",
+            w: 28, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 ",
             restSec: 90,
             cue: "최하단 광배 최대 신전 1초 정지 | 상체 반동 금지",
             checks: [false, false, false]
@@ -200,7 +200,7 @@
             id: "u1_facepull",
             name: "5. 케이블 페이스풀",
             type: "straight",
-            w: 15, r: 15, sets: 3, stepW: 2.5, unit: "",
+            w: 12.5, r: 15, sets: 3, stepW: 2.5, unit: "",
             restSec: 60,
             cue: "손등 뒤로 외회전 당김 | 상체 고정",
             checks: [false, false, false]
@@ -209,7 +209,7 @@
             id: "u1_lat",
             name: "6. 덤벨 사이드 레터럴 레이즈",
             type: "straight",
-            w: 12, r: 10, sets: 4, stepW: 4.0, unit: "덤벨 각 ",
+            w: 8, r: 12, sets: 4, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 60,
             cue: "이완 2~3초 컨트롤 | 4세트 (당직 피로 시 1세트 축소)",
             checks: [false, false, false, false]
@@ -227,7 +227,7 @@
             id: "u1_pushdown",
             name: "8. 케이블 트라이셉스 푸시다운",
             type: "straight",
-            w: 15, r: 12, sets: 3, stepW: 2.5, unit: "",
+            w: 12.5, r: 12, sets: 3, stepW: 2.5, unit: "",
             restSec: 60,
             cue: "팔꿈치 고정, 최하단 외측두 완전 수축",
             checks: [false, false, false]
@@ -242,18 +242,18 @@
             id: "l1_squat",
             name: "1. 바벨 백스쿼트",
             type: "topback",
-            topW: 105, topR: 5, stepW: 2.5,
-            backW: 85, backR: 8, backSets: 2,
+            topW: 90, topR: 5, stepW: 2.5,
+            backW: 75, backR: 8, backSets: 2,
             restSec: 180,
-            cue: "안전 추정치 — 첫 세트 폼 체크 후 +/- 조절 | 안전바 세팅, 최하단 1초 정지",
-            warmups: ["웜업 20kg×8", "웜업 60kg×5", "웜업 85kg×2"],
+            cue: "포즈 스쿼트 감량 세팅 — 첫 세트 폼 체크 후 +/- 조절 | 최하단 1초 정지",
+            warmups: ["웜업 20kg×8", "웜업 50kg×5", "웜업 75kg×2"],
             checks: [false, false, false, false, false, false]
           },
           {
             id: "l1_db_rdl",
             name: "2. 덤벨 RDL",
             type: "straight",
-            w: 32, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 28, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 120,
             cue: "무릎 살짝 굽히고 햄스트링 최대 신전 | 최하단 1초 정지",
             checks: [false, false, false]
@@ -262,16 +262,16 @@
             id: "l1_bss",
             name: "3. 덤벨 불가리안 스플릿 스쿼트",
             type: "straight",
-            w: 16, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 12, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 120,
-            cue: "측당 10회 | 앞다리 깊이 앉아 둔근·대퇴 최대 신전",
+            cue: "측당 10회 | 앞다리 깊이 앉아 최하단 1초 정지",
             checks: [false, false, false]
           },
           {
             id: "l1_calf",
             name: "4. 덤벨 카프 레이즈",
             type: "straight",
-            w: 20, r: 15, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 16, r: 15, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 60,
             cue: "최하단 1초 정지 후 완전 수축",
             checks: [false, false, false]
@@ -295,18 +295,18 @@
             id: "u2_ohp",
             name: "1. 바벨 오버헤드프레스 (OHP)",
             type: "topback",
-            topW: 52.5, topR: 5, stepW: 2.5,
-            backW: 45, backR: 8, backSets: 1,
+            topW: 47.5, topR: 5, stepW: 2.5,
+            backW: 40, backR: 8, backSets: 1,
             restSec: 150,
-            cue: "기존 55kg×5 기준 복귀 세팅 | 쇄골 상단 1초 정지, 코어 고정",
-            warmups: ["웜업 20kg×8", "웜업 40kg×4", "웜업 45kg×1"],
+            cue: "최하단 정지 감량 세팅 | 쇄골 상단 1초 정지, 코어 고정",
+            warmups: ["웜업 20kg×8", "웜업 35kg×4", "웜업 42.5kg×1"],
             checks: [false, false, false, false, false]
           },
           {
             id: "u2_onearm_pulldown",
             name: "2. 케이블 원암 랫풀다운",
             type: "straight",
-            w: 20, r: 12, sets: 3, stepW: 2.5, unit: "",
+            w: 17.5, r: 12, sets: 3, stepW: 2.5, unit: "",
             restSec: 90,
             cue: "측당 12회 | 최상단 광배 최대 신전 1초 정지",
             checks: [false, false, false]
@@ -315,7 +315,7 @@
             id: "u2_db_flat",
             name: "3. 덤벨 플랫 프레스",
             type: "straight",
-            w: 32, r: 8, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 28, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 120,
             cue: "가슴 스트레칭 1초 정지 | 4kg 단위: 전 세트 12회 달성 시 +4kg",
             checks: [false, false, false]
@@ -324,7 +324,7 @@
             id: "u2_db_fly",
             name: "4. 덤벨 플라이 (플랫)",
             type: "straight",
-            w: 12, r: 12, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
+            w: 8, r: 12, sets: 2, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 60,
             cue: "가슴 최대 신전 1초 정지 | 팔꿈치 살짝 굽힌 각도 유지",
             checks: [false, false]
@@ -333,7 +333,7 @@
             id: "u2_cs_row",
             name: "5. 덤벨 체스트 서포티드 로우",
             type: "straight",
-            w: 24, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 20, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 90,
             cue: "인클라인 벤치 기대어 반동 배제 | 이완 구간 천천히",
             checks: [false, false, false]
@@ -351,7 +351,7 @@
             id: "u2_hammer",
             name: "7. 덤벨 해머컬",
             type: "straight",
-            w: 12, r: 10, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
+            w: 8, r: 12, sets: 3, stepW: 4.0, unit: "덤벨 각 ",
             restSec: 60,
             cue: "팔꿈치 고정 | 전완·상완근 타겟",
             checks: [false, false, false]
@@ -360,9 +360,9 @@
             id: "u2_oh_ext",
             name: "8. 덤벨 오버헤드 익스텐션",
             type: "straight",
-            w: 24, r: 12, sets: 3, stepW: 4.0, unit: "덤벨 ",
+            w: 20, r: 12, sets: 3, stepW: 4.0, unit: "덤벨 ",
             restSec: 60,
-            cue: "기존 24kg×14 기준 | 삼두 장두 최하단 1초 정지",
+            cue: "삼두 장두 최하단 1초 정지 | 반동 배제",
             checks: [false, false, false]
           }
         ]
@@ -375,27 +375,27 @@
             id: "l2_bb_rdl",
             name: "1. 바벨 RDL",
             type: "topback",
-            topW: 125, topR: 6, stepW: 2.5,
-            backW: 105, backR: 8, backSets: 3,
+            topW: 110, topR: 6, stepW: 2.5,
+            backW: 92.5, backR: 8, backSets: 3,
             restSec: 180,
-            cue: "기존 데드 145kg×5 기준 RDL 추정치 | 정강이 스치며 천천히 내리고 1초 정지 (총 4세트)",
-            warmups: ["웜업 60kg×5", "웜업 90kg×3", "웜업 110kg×1"],
+            cue: "정강이 스치며 천천히 내리고 1초 정지 (총 4세트) | 허리 중립 유지",
+            warmups: ["웜업 60kg×5", "웜업 80kg×3", "웜업 95kg×1"],
             checks: [false, false, false, false, false, false, false]
           },
           {
             id: "l2_front_sq",
             name: "2. 바벨 프론트스쿼트 (또는 고블릿)",
             type: "straight",
-            w: 65, r: 8, sets: 3, stepW: 2.5, unit: "",
+            w: 55, r: 8, sets: 3, stepW: 2.5, unit: "",
             restSec: 150,
-            cue: "상체 수직 유지 | 고블릿으로 진행 시 덤벨 32~36kg 활용",
+            cue: "상체 수직 유지, 최하단 1초 정지 | 고블릿 시 덤벨 28~32kg",
             checks: [false, false, false]
           },
           {
             id: "l2_hip_thrust",
             name: "3. 바벨 힙쓰러스트",
             type: "straight",
-            w: 100, r: 10, sets: 3, stepW: 2.5, unit: "",
+            w: 85, r: 10, sets: 3, stepW: 2.5, unit: "",
             restSec: 120,
             cue: "벤치 등 대고 수행 | 최상단 둔근 1초 수축, 허리 과신전 방지",
             checks: [false, false, false]
